@@ -1,0 +1,4 @@
+interface:
+  display_name: "Designer App UI"
+  short_description: "Build designer-grade interactive 390x844 mobile App UIs with anti-slop guardrails, 3D WebP assets, tactile physics, and visual self-audit"
+  default_prompt: "Use $designer-app-ui to design and build an interactive 390x844 mobile App UI with strict anti-AI-slop rules, tactile interactions, and a headless visual self-audit."
