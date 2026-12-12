@@ -27,16 +27,27 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const PRESETS = {
+  mobile:      { width: 390,  height: 844,  dpr: 2, mobile: true },
+  desktop:     { width: 1440, height: 900,  dpr: 1, mobile: false },
+  'video-16x9': { width: 1920, height: 1080, dpr: 1, mobile: false },
+  'video-9x16': { width: 1080, height: 1920, dpr: 1, mobile: false },
+  'card-3x4':  { width: 1080, height: 1440, dpr: 1, mobile: false },
+};
+
 function parseArgs(argv) {
   const args = {
     targets: [],
     outDir: path.resolve('./audit-out'),
+    preset: null,
     width: 390,
     height: 844,
     dpr: 2,
+    mobile: true,
     waitMs: 450,
     afterClickMs: 350,
     click: null,
+    atTimes: null,
     browser: process.env.CHROME_PATH || null,
     strict: false,
   };
@@ -45,10 +56,19 @@ function parseArgs(argv) {
     if (token === '--help' || token === '-h') {
       printUsage();
       process.exit(0);
+    } else if (token === '--preset') {
+      const name = argv[++i];
+      if (!PRESETS[name]) throw new Error(`Unknown preset: ${name}. Available: ${Object.keys(PRESETS).join(', ')}`);
+      args.preset = name;
+      args.width = PRESETS[name].width;
+      args.height = PRESETS[name].height;
+      args.dpr = PRESETS[name].dpr;
+      args.mobile = PRESETS[name].mobile;
     } else if (token === '--out-dir') {
       args.outDir = path.resolve(argv[++i]);
     } else if (token === '--width') {
       args.width = Number(argv[++i]);
+      if (args.width >= 768) args.mobile = false;
     } else if (token === '--height') {
       args.height = Number(argv[++i]);
     } else if (token === '--dpr') {
@@ -59,6 +79,8 @@ function parseArgs(argv) {
       args.afterClickMs = Number(argv[++i]);
     } else if (token === '--click') {
       args.click = argv[++i];
+    } else if (token === '--at-times') {
+      args.atTimes = argv[++i].split(',').map((s) => Number(s.trim())).filter((n) => !Number.isNaN(n));
     } else if (token === '--browser') {
       args.browser = argv[++i];
     } else if (token === '--strict') {
@@ -80,13 +102,16 @@ function printUsage() {
   console.log(`Usage: node scripts/render-audit.mjs <file-or-url> [...] [options]
 
 Options:
+  --preset <name>         Viewport preset: mobile (390x844@2x), desktop (1440x900@1x),
+                          video-16x9 (1920x1080@1x), video-9x16 (1080x1920@1x), card-3x4 (1080x1440@1x)
   --out-dir <dir>         Output directory for PNGs & audit-report.json (default: ./audit-out)
   --width <px>            Logical viewport width (default: 390)
   --height <px>           Logical viewport height (default: 844)
   --dpr <n>               Device scale factor (default: 2)
   --wait-ms <ms>          Extra settle time after load & fonts ready (default: 450)
   --click <selector>      Optional CSS selector to click and verify DOM state change
-  --after-click-ms <ms>   Wait after click before capturing -after.png (default: 350)
+  --after-click-ms <ms>   Wait after click before capturing -after-click.png (default: 350)
+  --at-times <t1,t2,...>  Evaluate window.renderAt(t) and capture keyframe PNGs for motion/video audits
   --browser <path>        Explicit Chrome / Edge / Chromium executable path
   --strict                Exit with code 1 if any runtime error, console error, or broken img is found`);
 }
@@ -313,7 +338,7 @@ async function auditOneTarget(cdp, target, idx, args) {
       width: args.width,
       height: args.height,
       deviceScaleFactor: args.dpr,
-      mobile: true,
+      mobile: args.mobile,
       screenWidth: args.width,
       screenHeight: args.height,
     }, sessionId);
@@ -379,13 +404,28 @@ async function auditOneTarget(cdp, target, idx, args) {
     }, sessionId);
     const domAudit = domEval.result?.value || {};
 
-    const shot = await cdp.send('Page.captureScreenshot', {
-      format: 'png',
-      fromSurface: true,
-    }, sessionId);
-
     const screenshotPath = path.join(args.outDir, `${safeName}.png`);
-    fs.writeFileSync(screenshotPath, Buffer.from(shot.data, 'base64'));
+    const keyframeScreenshots = [];
+
+    if (args.atTimes && args.atTimes.length > 0) {
+      for (const tSec of args.atTimes) {
+        await cdp.send('Runtime.evaluate', {
+          expression: `(() => { if (typeof window.renderAt === 'function') window.renderAt(${JSON.stringify(tSec)}); })()`,
+        }, sessionId);
+        await sleep(80, { unref: true });
+        const kShot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true }, sessionId);
+        const tag = String(tSec.toFixed(1)).padStart(4, '0');
+        const kPath = path.join(args.outDir, `${safeName}-t${tag}s.png`);
+        fs.writeFileSync(kPath, Buffer.from(kShot.data, 'base64'));
+        keyframeScreenshots.push({ tSec, path: kPath });
+      }
+    } else {
+      const shot = await cdp.send('Page.captureScreenshot', {
+        format: 'png',
+        fromSurface: true,
+      }, sessionId);
+      fs.writeFileSync(screenshotPath, Buffer.from(shot.data, 'base64'));
+    }
 
     let clickAudit = null;
     if (args.click) {
@@ -439,7 +479,8 @@ async function auditOneTarget(cdp, target, idx, args) {
     return {
       target,
       url,
-      screenshot: screenshotPath,
+      screenshot: keyframeScreenshots.length > 0 ? keyframeScreenshots[0].path : screenshotPath,
+      keyframeScreenshots: keyframeScreenshots.length > 0 ? keyframeScreenshots : undefined,
       passed,
       runtimeExceptions,
       consoleErrors,

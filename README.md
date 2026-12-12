@@ -1,8 +1,8 @@
-# Designer App UI Skill
+# Designer Visual & App UI Skill (v1.1 Multi-Surface)
 
 English | [简体中文](README.zh-CN.md)
 
-An AI Agent Skill for designing, building, and visually self-auditing **designer-grade interactive mobile App UIs** (`390×844` iOS single-screen or linked 4-screen systems) — without the generic "AI template look".
+An AI Agent Skill for designing, building, and visually self-auditing **studio-grade visual interfaces and motion deliverables** across **4 surfaces** — **Mobile App UIs** (`390×844` single & linked 4-screen prototypes), **Desktop Web / Dashboards** (`1440×900`), **Deterministic Launch Videos / Motion Graphics** (`1920×1080` & `1080×1920`), and **Editorial Decks / Social Cards** (`3:4`) — completely free of generic "AI template look".
 
 > Distilled from real multi-screen design-engineering workflows originally shared by **不叫韦恩 (`@VaneAILab`)** in *"怎么让 Gemini 4 Neon 做出设计师级别的 App UI"* ([original X Article](https://x.com/VaneAILab/status/2130953227210572166) · live demos at [dinggao.design](https://dinggao.design/library?category=app)), packaged into an executable skill with reference playbooks and zero-dependency Node.js scripts.
 

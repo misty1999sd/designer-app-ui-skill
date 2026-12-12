@@ -1,8 +1,8 @@
-# Designer App UI Skill（设计师级移动端 App UI 技能）
+# Designer Visual & App UI Skill（v1.1 跨形态视觉与交互设计技能）
 
 [English](README.md) | 简体中文
 
-一套面向 AI Coding Agent（Antigravity / Gemini 4 Neon / Codex / Claude Code）的实战 Skill，用于设计、实现并自动视觉验收 **设计师级别的 390×844 移动端 App UI**（支持单屏或 4 屏实时联动原型），彻底去掉「廉价 AI 模板味」。
+一套面向 AI Coding Agent（Antigravity / Gemini 4 Neon / Codex / Claude Code）的实战设计工程 Skill，现已升级支持 **四大视觉形态**：**移动端 App UI**（`390×844` 单屏与 4 屏联动）、**Web 页面与控制台**（`1440×900`）、**产品介绍视频与确定性 HTML 动效**（`1920×1080` / `1080×1920`，支持 `--at-times` 关键帧自检）以及 **图文/演示卡片**（`3:4`），彻底去除「廉价 AI 模板味」。
 
 > 方法论提炼自 **不叫韦恩（`@VaneAILab`）** 的实战长文《怎么让 Gemini 4 Neon 做出设计师级别的 App UI》（[原文链接](https://x.com/VaneAILab/status/2130953227210572166) · 在线成品演示 [dinggao.design](https://dinggao.design/library?category=app)），并进一步封装为可直接执行的 Agent Skill、参考手册与零依赖自动化工具脚本。
 

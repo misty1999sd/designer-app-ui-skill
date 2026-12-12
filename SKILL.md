@@ -1,126 +1,113 @@
 ---
 name: designer-app-ui
 description: >-
-  Design and build designer-grade interactive mobile App UIs (single-screen or linked
-  4-screen 390x844 iOS prototypes) with strict anti-AI-slop visual guardrails, studio
-  3D transparent WebP hero assets, ruthless layout subtraction, tactile physics, shared
-  multi-screen state buses, and mandatory headless visual self-audit. Use when the user
-  asks to design, build, polish, or critique a mobile App UI, interactive iOS prototype,
-  multi-screen linked app showcase, or remove "AI look" from generated app interfaces.
+  Design and engineer studio-grade visual interfaces and motion pieces across multiple
+  surfaces — mobile App UIs (390x844 single & linked 4-screen prototypes), desktop web
+  apps/landing pages (1440x900), product launch videos/motion graphics (1920x1080 &
+  1080x1920), and editorial decks/cards (3:4) — with strict anti-AI-slop visual guardrails,
+  studio 3D transparent WebP hero assets, ruthless subtraction, tactile/deterministic
+  physics, and mandatory headless visual self-audit. Use whenever designing, building,
+  polishing, or auditing App UIs, web interfaces, HTML motion videos, visual prototypes,
+  or stripping generic "AI look" from any visual deliverable.
 ---
 
-# Designer-Grade Mobile App UI
+# Designer-Grade Visual & Motion Engineering
 
-Build interactive mobile App UIs (`390×844` iOS viewport, single-screen or linked 4-screen systems) that look and feel like handcrafted studio products rather than generic AI templates.
+Build visual interfaces and motion deliverables that look like handcrafted studio design engineering (Apple HIG, Dieter Rams / Braun, Teenage Engineering, Kinfolk/ECM editorial) rather than generic AI templates.
 
-Methodology distilled from real multi-screen design-engineering iterations (originally shared by `@VaneAILab` for Gemini 4 Neon & `dinggao.design`) and packaged as a repeatable agent workflow.
+Originally distilled from **不叫韦恩 (`@VaneAILab`)**'s mobile App UI methodology ([original X Article](https://x.com/VaneAILab/status/2130953227210572166) · [dinggao.design](https://dinggao.design/library?category=app)) and evolved in **v1.1** into a **multi-surface visual craft system** covering mobile apps, web/dashboards, deterministic launch videos/motion, and editorial cards.
 
-## Core Principles
+## Supported Surfaces & Audit Presets
 
-1. **Blacklist > Adjectives**: Never steer aesthetics with vague words ("high-end", "clean", "sleek", "premium"). Enforce a hard visual blacklist and anchor the palette in real design movements (Apple HIG Gallery White, Dieter Rams / Braun / Teenage Engineering OLED Dark, etc.).
-2. **Real 3D Assets > Code-Drawn Fakes**: Never hard-draw realistic physical hero subjects (coins, vinyl discs, hardware knobs, album covers) with crude CSS gradients, SVG, or Canvas 2D. Generate `#FFFFFF` shadowless studio 3D renders, cut them out into lightweight true-alpha WebP (`10–30 KB`), and animate them at 60fps.
-3. **1 Hero + 1 Interactive Zone**: Every screen gets at most **1 sculptural visual hero** and **1 core interactive zone**, with `>= 35%` whitespace. Cut competing widgets ruthlessly.
-4. **Dedicated Micro-Text Purge**: After the first working draft, execute an explicit pass to strip all fabricated "fake-pro" metadata labels, technical telemetry strings, catalog IDs, and text overlaid on imagery.
-5. **Tactile Physics + Linked State Bus**: Reject static mockups and lazy `scale(0.95)` hovers. Build real inertia, continuous dragging, and a shared state bus so manipulating one screen updates sibling screens in real time.
-6. **Visual Self-Audit Before Delivery**: Never ship unseen HTML. Render `390×844 @2x` screenshots in a headless browser, check for zero silent JS errors, visually inspect every PNG yourself, and fix every defect before presenting results.
+Pick the target surface first and consult [references/multi-surface-adaptation.md](./references/multi-surface-adaptation.md):
+
+- **Mobile App UI** (`--preset mobile` → `390×844 @2x`): Single-screen or linked 4-screen interactive iOS prototypes.
+- **Desktop Web / Dashboard / Landing** (`--preset desktop` → `1440×900 @1x`): Product sites, tools, and interactive canvases.
+- **Product Launch Video / Motion** (`--preset video-16x9` → `1920×1080 @1x`, `--preset video-9x16` → `1080×1920 @1x`): Deterministic `window.renderAt(t)` HTML/SVG/3D-WebP compositions audited frame-by-frame via `--at-times`.
+- **Editorial Slides / Social Cards** (`--preset card-3x4` → `1080×1440 @1x`): Knowledge cards, covers, and chart frames.
+
+## Core Principles (Surface-Agnostic)
+
+1. **Blacklist > Adjectives**: Never steer aesthetics with vague words ("high-end", "clean", "sleek", "premium"). Enforce a hard visual blacklist and anchor the palette in named real-world design movements.
+2. **Real 3D & Photographic Assets > Code-Drawn Fakes**: Never hard-draw complex realistic physical subjects (coins, vinyl discs, ceramic hardware, lamps, album/origin covers) with crude CSS gradients, SVG, or Canvas 2D. Generate `#FFFFFF` shadowless studio 3D renders, cut them out into lightweight true-alpha WebP (`10–35 KB`), and animate them at 60fps; pair with unified art photography carrying **zero text overlay**.
+3. **1 Visual Hero + 1 Core Zone**: Keep whitespace `>= 35%` (`>= 40%` for video frames). Every screen or shot carries at most **1 sculptural visual hero** and **1 core interactive or narrative zone**. Cut competing blocks ruthlessly.
+4. **Dedicated Micro-Text Purge**: After the first working draft, execute an explicit deletion pass to strip all fabricated "fake-pro" telemetry labels (`24-BIT / 96KHZ`, `KL-001`, `MASTER GAIN`), meaningless badges, and text overlaid on imagery.
+5. **Physical Motion & Clean Architecture**: Reject lazy `opacity`/`scale(0.95)` placeholders and robotic linear motion. Use restrained deceleration (`cubic-bezier(0.22, 1, 0.36, 1)`), real angular/spring momentum for interactive UIs, deterministic `window.renderAt(t)` evaluation for motion videos, shared state buses for multi-screen prototypes, and strict **IIFE isolation** (`(() => { ... })()`) per screen.
+6. **Mandatory Visual Self-Audit Before Delivery**: Never ship unseen visuals. Render screenshots (or video keyframes) in a headless browser, verify zero runtime/console errors, **visually inspect every PNG yourself**, and fix every defect before presenting results.
 
 ---
 
 ## Step-by-Step Workflow
 
-### Phase 1 — Define Design Tokens & Hard Blacklist
+### Phase 1 — Lock Surface, Design Movement & Hard Blacklist
 
-Before writing any UI code, lock the visual system using [references/visual-blacklist-and-styles.md](./references/visual-blacklist-and-styles.md):
+Consult [references/visual-blacklist-and-styles.md](./references/visual-blacklist-and-styles.md) and [references/multi-surface-adaptation.md](./references/multi-surface-adaptation.md):
 
-1. Pick **one real design movement** (e.g., Apple Gallery White `#FFFFFF / #F5F5F7 / #111111` or Braun/Dieter Rams OLED Dark `#08080A / #121215 / #FF5500`).
-2. Lock a **strict 4-step token system**:
-   - `Canvas` (page background)
-   - `Surface` (elevated surface, separated by `1px` hairline borders — never heavy drop-shadow stacks)
-   - `Ink` (`100%` primary text, `55%` secondary text — never washed-out low-contrast body copy)
-   - `Accent` (**at most 1 restrained accent color**, used strictly for primary CTAs and physical status indicators)
-3. Enforce the **Hard Visual Blacklist** throughout every iteration:
-   - NO purple / blue-purple gradients, neon outer glows, ambient light blobs, or floating CSS glow orbs.
-   - NO black-gold / beige-gold "VIP luxury" palettes or black-background yellow-text buttons.
-   - NO decorative concentric rings, faint filler grids, or card-inside-card nesting.
-   - NO crude CSS/SVG/Canvas drawings pretending to be photorealistic objects or album artwork.
+1. Pick **one real design movement** (e.g., Apple Gallery White `#FFFFFF / #F5F5F7 / #111111`, Braun/Dieter Rams OLED Dark `#08080A / #121215 / #FF5500`, or Atmospheric Daylight Minimal).
+2. Lock a **strict 4-step token system**: `Canvas`, `Surface` (`1px` hairline border, never heavy shadow stacks), `Ink` (`100%` primary / `55%` secondary), and strictly **1 restrained Accent color**.
+3. Enforce the **Hard Visual Blacklist**: NO purple/blue-purple gradients, neon outer glows, CSS glow spheres, black-gold/VIP luxury themes, black-bg yellow-text buttons, concentric decorative rings, or nested cards.
 
-### Phase 2 — Prepare Physical 3D & Photographic Assets (When Needed)
+### Phase 2 — Prepare Studio 3D WebP & Photographic Assets (When Needed)
 
-When a screen features a physical hero object (e.g., metallic coin, vinyl LP, hardware device, product) or rich content imagery (album covers, editorial cards):
+Follow [references/3d-asset-and-cutout-workflow.md](./references/3d-asset-and-cutout-workflow.md):
 
-1. Follow [references/3d-asset-and-cutout-workflow.md](./references/3d-asset-and-cutout-workflow.md) to generate studio 3D renders on pure shadowless `#FFFFFF` (zero text, zero floor shadow) or cohesive art-photography covers (zero text overlay).
-2. Convert pure-white-background renders into tiny true-alpha **RGBA WebP** assets using the bundled zero-dependency Node + ffmpeg script:
+1. Generate studio-lit 3D physical renders on **pure shadowless `#FFFFFF`** (zero text, zero floor shadow) or cohesive art photography (zero text overlay).
+2. Cut out pure-white renders into tiny true-alpha **RGBA WebP** (`10–35 KB`) via the bundled zero-dependency Node + `ffmpeg` script:
    ```bash
-   # General 3D hero object (flood-fill white removal + largest-component speck cleanup)
-   node scripts/cutout-white-bg.mjs input-coin.png output-coin.webp --size 512
+   # General 3D hero object
+   node scripts/cutout-white-bg.mjs input-object.png output-object.webp --size 540
 
-   # Rotating disc / vinyl LP (pixel-accurate centroid centering + optional spindle hole)
-   node scripts/cutout-white-bg.mjs input-vinyl.png output-vinyl.webp --circular --center-hole-ratio 0.032 --size 512
+   # Circular rotating object (pixel-accurate centroid centering + optional spindle hole)
+   node scripts/cutout-white-bg.mjs input-disc.png output-disc.webp --circular --center-hole-ratio 0.032 --size 540
    ```
-3. Verify the output WebP visually (confirm clean alpha transparency, zero white fringe, centered rotation axis, target file size ~`10–35 KB`).
 
-### Phase 3 — Compose `390×844` Spatial Layout & Single-File HTML
+### Phase 3 — Compose Spatial Layout & Clean Engineering
 
-Build each screen for logical viewport `390×844` (self-contained HTML, zero external CDN dependencies unless explicitly requested):
-
-- **Typography**: `SF Pro Display` / `-apple-system` / `Inter` system stack; enforce `font-variant-numeric: tabular-nums` on every number, balance, timer, and percentage.
-- **Spatial Grid**: Preserve `52px` top iOS status bar safe area, `22–26px` horizontal margins, and generous bottom Home Indicator clearance (`>= 34px`).
-- **Composition Iron Rule**: Strictly **1 visual hero + 1 core interactive area** per screen; `>= 35%` open whitespace. If a screen feels crowded (e.g., transaction rows fighting a 3D hero and balance), cut the list and replace it with a minimal scrubbable interaction tied to the hero.
-- **Scope Isolation (Multi-Screen Critical Rule)**: When building multiple screens (e.g., a 4-screen showcase), wrap **every screen's script inside its own IIFE** (`(() => { ... })()`) or module scope so top-level `const` declarations never collide and silently blank out sibling screens.
+- **Typography**: `SF Pro Display` / `-apple-system` / `Inter` system stack; enforce `font-variant-numeric: tabular-nums` on every number, counter, currency, timer, and chart axis.
+- **Safe Areas**:
+  - Mobile (`390×844`): `52px` top iOS status bar (`z-index` above heroes), `22–26px` horizontal padding, bottom Home Indicator clearance.
+  - Video (`1920×1080` / `1080×1920`): generous outer broadcast safe margins (`>= 80px` desktop, platform-safe top/bottom bands on vertical).
+- **Scope Isolation**: Wrap every screen's or module's `<script>` in its own IIFE `(() => { ... })()`.
 
 ### Phase 4 — Run the Dedicated "Micro-Text Purge" Pass
 
-Before adding polish or declaring the UI done, do a focused deletion pass over the DOM:
+Before finalizing, audit the DOM and strip:
+- Fabricated technical/hardware filler tags (`24-BIT / 96KHZ`, `OUTPUT BUS`, `KL-001`, `SYS-OK`).
+- Redundant section eyebrows and filler English subtitles.
+- **All** text overlaid on photography or album/product artwork.
 
-- Delete invented hardware/pro telemetry labels (`24-BIT / 96KHZ`, `OUTPUT BUS`, `SIDE A-1 · 180G`, `MASTER GAIN`, `KL-001`, `CATALOG INDEX / TIME`).
-- Delete decorative uppercase English sub-labels and redundant card subtitles.
-- Remove **all** text overlaid on album covers, thumbnails, or photography.
+### Phase 5 — Engineer Tactile / Deterministic Motion & Multi-Screen Sync
 
-### Phase 5 — Engineer Tactile Physics & Multi-Screen State Bus
-
-Follow [references/multi-screen-physics-bus.md](./references/multi-screen-physics-bus.md) to make every screen feel like real software/hardware:
-
-- Implement all **3 core states**: `Default`, `Active` (press/drag with damping or angular momentum), and `Selected / Empty`.
-- Use restrained deceleration easing `cubic-bezier(0.22, 1, 0.36, 1)` for UI transitions; avoid linear snaps or cartoony rubber bounce.
-- Give hero interactions generous physical amplitude and variety (e.g., flickable angular momentum, multi-tap gesture cycling, rotary scratching, hinged tonearm toggle, continuous fader/knob dragging).
-- For multi-screen kits (e.g., 4 linked phones side-by-side), connect all screens through a **single shared state bus** (`window.__APP_BUS__` / `BroadcastChannel`) so an action on Screen 01 immediately updates meters, balances, counters, and active states on Screens 02–04.
+Follow [references/multi-screen-physics-bus.md](./references/multi-screen-physics-bus.md):
+- **Interactive UIs**: Implement `Default`, `Active` (drag/press damping or angular momentum), and `Selected / Empty / Off` states with `cubic-bezier(0.22, 1, 0.36, 1)`. For multi-screen kits, connect screens through a hybrid `parent.postMessage` + `BroadcastChannel` state bus so live sync works over both `file:///` and `http://`.
+- **Videos / Motion Compositions**: Expose a deterministic `window.renderAt(tSec)` evaluator driven by explicit phase tables (anticipation → launch → settle, staggered secondary elements) so every frame renders identically regardless of capture speed.
 
 ### Phase 6 — Mandatory Headless Visual Self-Audit Loop
 
-Never deliver UI code without rendering and inspecting it yourself. Follow [references/visual-self-audit.md](./references/visual-self-audit.md):
+Follow [references/visual-self-audit.md](./references/visual-self-audit.md) using the bundled zero-dependency Chrome/Edge CDP script:
 
-1. Render exact `390×844 @2x` PNG screenshots and check for silent runtime errors using the bundled zero-dependency Chrome/Edge CDP script:
-   ```bash
-   node scripts/render-audit.mjs path/to/screen-01.html --out-dir ./audit-out
-   # Or audit multiple screens in isolated browser tabs:
-   node scripts/render-audit.mjs screen-01.html screen-02.html screen-03.html screen-04.html --out-dir ./audit-out
-   ```
-2. Check the script's JSON report:
-   - `runtimeExceptions` and `consoleErrors` MUST be `0`.
-   - `brokenImages` MUST be `0`.
-   - `horizontalOverflowPx` MUST be `0`.
-3. **Visually read every generated PNG** (using `read_file` or an image viewer) and score all 5 checklist gates:
-   - [ ] No more than 2 competing visual centers on the viewport.
-   - [ ] No animated/positioned element overlaps the top status bar (`z-index` safe, no opaque white cutout rectangle), wraps awkwardly, or clips buttons.
-   - [ ] Zero leftover gray micro-text clutter, cover text overlays, or blacklist colors.
-   - [ ] All numbers align (`tabular-nums`) and primary/secondary ink contrast is crisp.
-   - [ ] Primary interactive controls visibly change DOM/visual state (and sync across sibling screens when multi-screen).
-4. If **any** gate fails, fix the code and re-run `scripts/render-audit.mjs` until every screen passes cleanly.
+```bash
+# Mobile App UI (390x844 @2x + interactive click check)
+node scripts/render-audit.mjs screen-01.html --preset mobile --click "[data-action='toggle']" --out-dir ./audit-out --strict
+
+# Desktop Web / Gallery (1440x900 @1x)
+node scripts/render-audit.mjs index.html --preset desktop --out-dir ./audit-out --strict
+
+# Deterministic Video / Motion Composition Keyframes (1920x1080 @1x at chosen timestamps)
+node scripts/render-audit.mjs video.html --preset video-16x9 --at-times 1.5,8,16,26,38,46 --out-dir ./audit-frames --strict
+```
+
+1. Verify `runtimeExceptions === 0`, `consoleErrors === 0`, `brokenImages === 0`, and `horizontalOverflowPx === 0`.
+2. **Visually read EVERY rendered PNG** (via `read_file`) and check all 5 gates: focal clarity, zero overlap/clipping/white-halo, zero AI-slop/micro-text, crisp contrast & `tabular-nums`, and real interactive/motion state transitions.
+3. Fix any defect immediately and re-render until every frame passes.
 
 ---
 
-## Acting on Art Director Feedback
-
-When iterating with a user who gives blunt visual critiques ("this looks too AI", "too crowded", "replace with a 3D coin", "make the motion bigger"):
-
-- Treat short, blunt critiques as high-signal direction; pinpoint the exact screen and element instead of making timid global tweaks.
-- Be willing to throw away a weak layout or palette and switch cleanly to a verified preset from [references/visual-blacklist-and-styles.md](./references/visual-blacklist-and-styles.md).
-- For generating a standalone prompt for another model or user, use the copy-paste templates in [references/prompt-template.md](./references/prompt-template.md).
-
 ## Reference Index
 
-- [references/visual-blacklist-and-styles.md](./references/visual-blacklist-and-styles.md) — Hard visual blacklist, 4-step token architecture, and 4 production-proven style presets.
-- [references/3d-asset-and-cutout-workflow.md](./references/3d-asset-and-cutout-workflow.md) — Studio `#FFFFFF` 3D prompt recipes, ECM art-photo cover rules, and WebP cutout parameters.
-- [references/multi-screen-physics-bus.md](./references/multi-screen-physics-bus.md) — Tactile physics patterns, 4-screen linked state bus architecture, and IIFE isolation pattern.
-- [references/visual-self-audit.md](./references/visual-self-audit.md) — Headless `390×844 @2x` audit procedure, bug postmortems, and delivery checklist.
-- [references/prompt-template.md](./references/prompt-template.md) — Ready-to-use Chinese & English Design Engineer prompt templates and Art Director critique patterns.
+- [references/multi-surface-adaptation.md](./references/multi-surface-adaptation.md) — Adapting the 6 rules across Mobile App, Desktop Web, 16:9 & 9:16 Launch Videos, and Editorial Cards.
+- [references/visual-blacklist-and-styles.md](./references/visual-blacklist-and-styles.md) — Hard visual blacklist, 4-step token architecture, and 4 production-proven movement presets.
+- [references/3d-asset-and-cutout-workflow.md](./references/3d-asset-and-cutout-workflow.md) — Studio `#FFFFFF` 3D prompt recipes, ECM art-photography rules, and WebP cutout parameters.
+- [references/multi-screen-physics-bus.md](./references/multi-screen-physics-bus.md) — Tactile physics patterns, hybrid `file:///` + `BroadcastChannel` 4-screen state bus, and IIFE isolation.
+- [references/visual-self-audit.md](./references/visual-self-audit.md) — Headless audit procedure, real bug postmortems, and 5-gate checklist.
+- [references/prompt-template.md](./references/prompt-template.md) — Copy-paste CN/EN Design Engineer prompt templates and Art Director critique playbook.
